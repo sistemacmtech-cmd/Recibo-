@@ -6,9 +6,13 @@
 <title>Recibo</title>
 <meta name="description" content="Gere recibos profissionais em segundos e envie no WhatsApp do cliente.">
 <meta name="theme-color" content="#0a1f44">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Recibo">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
 <style>
 *{box-sizing:border-box}
 :root{--navy:#0a1f44;--navy2:#102e63;--teal:#14c8b8;--gold:#f2c14e;--bg:#eef4fb;--card:#fff;--text:#17233b;--muted:#66738c;--danger:#d64545;--radius:18px}
@@ -35,7 +39,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(20,200,184,.45);b
 .btn-navy{background:var(--navy);color:#fff}
 .btn-ghost{background:#eef4fb;color:var(--navy);border:1.5px solid #d7e0ef}
 .btn-whats{background:#22c15e;color:#fff;box-shadow:0 8px 20px rgba(34,193,94,.3)}
-.btn-danger{background:#fff1f1;color:var(--danger);border:1.5px solid #f3c2c2}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .actions .full{grid-column:1/-1}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -52,7 +55,6 @@ canvas#sigPad{width:100%;height:150px;border:1.5px dashed #b9c8e2;border-radius:
 .hidden{display:none!important}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:13px 20px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .25s;z-index:50;max-width:92vw;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0)}
-/* ===== Recibo (prévia) ===== */
 .receipt{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 14px 40px rgba(10,31,68,.18);border:1px solid #e2e9f4;max-width:560px;margin:0 auto}
 .receipt .r-head{padding:22px 24px 16px;color:#fff;display:flex;gap:14px;align-items:center}
 .receipt .r-logo{width:62px;height:62px;border-radius:14px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:30px;flex:none}
@@ -76,7 +78,6 @@ canvas#sigPad{width:100%;height:150px;border:1.5px dashed #b9c8e2;border-radius:
 .receipt.modelo-minimalista .r-head{background:#fff!important;color:var(--navy);border-bottom:3px solid var(--gold)}
 .receipt.modelo-minimalista .r-logo{background:#eef4fb}
 .receipt.modelo-minimalista .r-value{background:#f7f9fd!important;color:var(--navy)!important;border:1.5px solid #e2e9f4}
-/* ===== Histórico ===== */
 .total-box{background:linear-gradient(135deg,var(--navy2),#0d7f86);color:#fff;border-radius:var(--radius);padding:20px;text-align:center;margin:16px 0}
 .total-box small{display:block;letter-spacing:1.6px;text-transform:uppercase;font-size:11px;font-weight:800;opacity:.8}
 .total-box strong{font-size:38px}
@@ -92,7 +93,6 @@ canvas#sigPad{width:100%;height:150px;border:1.5px dashed #b9c8e2;border-radius:
 footer{text-align:center;color:#93a2bc;font-size:12.5px;padding:10px 16px 0;line-height:1.6}
 .terms-link{background:none;border:0;color:#66738c;text-decoration:underline;font-size:12px;cursor:pointer;padding:4px 8px;margin-top:4px;font-family:inherit}
 .terms-link:hover{color:var(--navy)}
-/* ===== Modal Termos ===== */
 .modal-backdrop{position:fixed;inset:0;background:rgba(10,31,68,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100}
 .modal-box{background:#fff;border-radius:20px;max-width:540px;width:100%;max-height:85vh;overflow-y:auto;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .modal-box h3{margin:0 0 12px;color:var(--navy);font-size:20px}
@@ -124,7 +124,6 @@ footer{text-align:center;color:#93a2bc;font-size:12.5px;padding:10px 16px 0;line
     <button id="tabBiz" onclick="showTab('biz')">🏪 Meu negócio</button>
   </nav>
 
-  <!-- ===== NOVO RECIBO ===== -->
   <section id="viewNovo">
     <div class="grid">
       <div class="card no-print">
@@ -190,7 +189,6 @@ footer{text-align:center;color:#93a2bc;font-size:12.5px;padding:10px 16px 0;line
     </div>
   </section>
 
-  <!-- ===== HISTÓRICO ===== -->
   <section id="viewHist" class="hidden">
     <div class="total-box">
       <small>Total recebido neste mês</small>
@@ -205,7 +203,6 @@ footer{text-align:center;color:#93a2bc;font-size:12.5px;padding:10px 16px 0;line
     </div>
   </section>
 
-  <!-- ===== MEU NEGÓCIO ===== -->
   <section id="viewBiz" class="hidden">
     <div class="card">
       <h2>Dados do seu negócio</h2>
@@ -233,7 +230,7 @@ footer{text-align:center;color:#93a2bc;font-size:12.5px;padding:10px 16px 0;line
     <div class="card">
       <h2>Instalar o app</h2>
       <p class="hint">Instale na tela inicial para abrir como aplicativo, mesmo sem internet.</p>
-      <button class="btn btn-navy" onclick="installApp()">📲 Baixar o app no celular</button>
+      <button id="btnInstall" class="btn btn-navy" onclick="installApp()">📲 Baixar o app no celular</button>
     </div>
   </section>
 
@@ -243,7 +240,6 @@ footer{text-align:center;color:#93a2bc;font-size:12.5px;padding:10px 16px 0;line
   </footer>
 </main>
 
-<!-- ===== MODAL DE TERMOS DE USO ===== -->
 <div id="termsModal" class="modal-backdrop hidden" onclick="if(event.target===this)toggleTerms(false)">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
     <h3 id="termsTitle">📜 Termos de Uso, Direitos Autorais e Créditos</h3>
@@ -276,13 +272,9 @@ const THEMES = [
   {id:"verde",  name:"Verde",        main:"#14663c", accent:"#f2c14e", soft:"#e7f5ec"}
 ];
 
-/* ---------- Armazenamento Permanente (localStorage + IndexedDB + Storage Persist) ---------- */
 const DB_NAME = "ReciboAppPermanentDB";
 const STORE_NAME = "kv_backup";
-
-if (navigator.storage && navigator.storage.persist) {
-  navigator.storage.persist().catch(() => {});
-}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
 function openBackupDB() {
   return new Promise((resolve, reject) => {
@@ -293,7 +285,6 @@ function openBackupDB() {
     req.onerror = () => reject(req.error);
   });
 }
-
 async function savePermanent(key, value) {
   const serialized = JSON.stringify(value);
   try { localStorage.setItem(key, serialized); } catch (e) {}
@@ -303,7 +294,6 @@ async function savePermanent(key, value) {
     tx.objectStore(STORE_NAME).put(serialized, key);
   } catch (e) {}
 }
-
 async function restoreFromBackupIfNeeded() {
   try {
     const db = await openBackupDB();
@@ -317,19 +307,14 @@ async function restoreFromBackupIfNeeded() {
           req.onsuccess = () => res(req.result);
           req.onerror = () => res(null);
         });
-        if (val) {
-          localStorage.setItem(k, val);
-          restored = true;
-        }
+        if (val) { localStorage.setItem(k, val); restored = true; }
       }
     }
     if (restored) {
       biz = JSON.parse(localStorage.getItem("recibo_biz") || "{}");
       history_ = JSON.parse(localStorage.getItem("recibo_hist") || "[]");
       nextNum = parseInt(localStorage.getItem("recibo_next") || "1", 10);
-      fillBiz();
-      restoreDraft();
-      renderPreview();
+      fillBiz(); restoreDraft(); renderPreview();
     }
   } catch (e) {}
 }
@@ -339,12 +324,8 @@ let biz = JSON.parse(localStorage.getItem("recibo_biz") || localStorage.getItem(
 let history_ = JSON.parse(localStorage.getItem("recibo_hist") || localStorage.getItem("reciboBonito_hist") || "[]");
 let nextNum = parseInt(localStorage.getItem("recibo_next") || localStorage.getItem("reciboBonito_next") || "1", 10);
 
-/* ---------- Modal Termos ---------- */
-function toggleTerms(open) {
-  $("termsModal").classList.toggle("hidden", !open);
-}
+function toggleTerms(open) { $("termsModal").classList.toggle("hidden", !open); }
 
-/* ---------- Valor por extenso (pt-BR) ---------- */
 function extensoInteiro(n){
   const u=["","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","quatorze","quinze","dezesseis","dezessete","dezoito","dezenove"];
   const d=["","","vinte","trinta","quarenta","cinquenta","sessenta","setenta","oitenta","noventa"];
@@ -368,9 +349,7 @@ function extensoInteiro(n){
   while(resto>0){
     const g=resto%1000;
     if(g){
-      let txt;
-      if(i===1 && g===1) txt="mil";
-      else txt=grupo(g)+(escalas[i][g===1?0:1]?" "+escalas[i][g===1?0:1]:"");
+      let txt = (i===1 && g===1) ? "mil" : grupo(g)+(escalas[i][g===1?0:1]?" "+escalas[i][g===1?0:1]:"");
       partes.unshift({txt, g, i});
     }
     resto=Math.floor(resto/1000); i++;
@@ -390,8 +369,6 @@ function valorPorExtenso(valor){
   if(cent) s += " e " + extensoInteiro(cent) + (cent===1 ? " centavo" : " centavos");
   return s.charAt(0).toUpperCase()+s.slice(1);
 }
-
-/* ---------- Utilidades ---------- */
 function parseValor(str){
   if(typeof str==="number") return str;
   let s=String(str||"").replace(/[^\d.,]/g,"");
@@ -399,10 +376,7 @@ function parseValor(str){
   const v=parseFloat(s); return isNaN(v)?0:v;
 }
 function fmtBRL(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
-function fmtData(iso){
-  if(!iso) return "";
-  const [y,m,d]=iso.split("-"); return d+"/"+m+"/"+y;
-}
+function fmtData(iso){ if(!iso) return ""; const [y,m,d]=iso.split("-"); return d+"/"+m+"/"+y; }
 function esc(s){ return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 let toastTimer;
 function toast(msg){
@@ -411,7 +385,6 @@ function toast(msg){
 }
 function todayISO(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 
-/* ---------- Abas ---------- */
 function showTab(tab){
   ["novo","hist","biz"].forEach(t=>{
     $("view"+t.charAt(0).toUpperCase()+t.slice(1)).classList.toggle("hidden", t!==tab);
@@ -421,7 +394,6 @@ function showTab(tab){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* ---------- Negócio ---------- */
 function fillBiz(){
   $("bNome").value=biz.nome||""; $("bRamo").value=biz.ramo||"";
   $("bTelefone").value=biz.telefone||""; $("bCidade").value=biz.cidade||"";
@@ -457,7 +429,6 @@ $("fLogo").addEventListener("change", e=>{
 });
 ["bNome","bRamo","bTelefone","bCidade","bDoc"].forEach(id=>$(id).addEventListener("input",()=>saveBiz(false)));
 
-/* ---------- Assinatura desenhada ---------- */
 const pad=$("sigPad"), pctx=pad.getContext("2d");
 pctx.lineWidth=4; pctx.lineCap="round"; pctx.strokeStyle="#0a1f44";
 let drawing=false, lastPt=null;
@@ -471,19 +442,16 @@ pad.addEventListener("pointermove",e=>{
   const p=padPos(e);
   pctx.beginPath(); pctx.moveTo(lastPt.x,lastPt.y); pctx.lineTo(p.x,p.y); pctx.stroke();
   lastPt=p; state.sigData=pad.toDataURL("image/png");
-  saveDraft();
-  renderPreview();
+  saveDraft(); renderPreview();
 });
 ["pointerup","pointercancel"].forEach(ev=>pad.addEventListener(ev,()=>{drawing=false;}));
 function clearSig(){ pctx.clearRect(0,0,pad.width,pad.height); state.sigData=""; saveDraft(); renderPreview(); }
 
-/* ---------- Modelo / cor / assinatura: chips ---------- */
 $("modelChips").addEventListener("click",e=>{
   const b=e.target.closest("[data-model]"); if(!b) return;
   state.model=b.dataset.model;
   [...$("modelChips").children].forEach(c=>c.classList.toggle("on",c===b));
-  saveDraft();
-  renderPreview();
+  saveDraft(); renderPreview();
 });
 $("sigChips").addEventListener("click",e=>{
   const b=e.target.closest("[data-sig]"); if(!b) return;
@@ -491,8 +459,7 @@ $("sigChips").addEventListener("click",e=>{
   [...$("sigChips").children].forEach(c=>c.classList.toggle("on",c===b));
   $("sigDrawBox").classList.toggle("hidden", state.sigMode!=="desenho");
   $("sigNameBox").classList.toggle("hidden", state.sigMode!=="nome");
-  saveDraft();
-  renderPreview();
+  saveDraft(); renderPreview();
 });
 const sw=$("colorSwatches");
 THEMES.forEach((t,i)=>{
@@ -503,37 +470,24 @@ THEMES.forEach((t,i)=>{
   sw.appendChild(b);
 });
 
-/* ---------- Rascunho automático para não perder nada ao fechar o app ---------- */
 function saveDraft(){
   const draft = {
-    numero: $("fNumero").value,
-    data: $("fData").value,
-    cliente: $("fCliente").value,
-    servico: $("fServico").value,
-    valor: $("fValor").value,
-    pagamento: $("fPagamento").value,
-    obs: $("fObs").value,
-    model: state.model,
-    themeId: state.theme.id,
-    sigMode: state.sigMode,
-    sigData: state.sigData,
-    sigNome: $("fSigNome").value
+    numero:$("fNumero").value, data:$("fData").value, cliente:$("fCliente").value,
+    servico:$("fServico").value, valor:$("fValor").value, pagamento:$("fPagamento").value,
+    obs:$("fObs").value, model:state.model, themeId:state.theme.id,
+    sigMode:state.sigMode, sigData:state.sigData, sigNome:$("fSigNome").value
   };
   savePermanent("recibo_draft", draft);
 }
-
 function restoreDraft(){
   const raw = localStorage.getItem("recibo_draft");
   if(!raw) return false;
   try {
     const d = JSON.parse(raw);
-    if(d.numero) $("fNumero").value = d.numero;
-    if(d.data) $("fData").value = d.data;
-    if(d.cliente) $("fCliente").value = d.cliente;
-    if(d.servico) $("fServico").value = d.servico;
-    if(d.valor) $("fValor").value = d.valor;
-    if(d.pagamento) $("fPagamento").value = d.pagamento;
-    if(d.obs) $("fObs").value = d.obs;
+    ["numero","data","cliente","servico","valor","pagamento","obs"].forEach(k=>{
+      const el = $("f"+k.charAt(0).toUpperCase()+k.slice(1));
+      if(d[k] && el) el.value = d[k];
+    });
     if(d.sigNome) $("fSigNome").value = d.sigNome;
     if(d.model){
       state.model = d.model;
@@ -541,10 +495,7 @@ function restoreDraft(){
     }
     if(d.themeId){
       const idx = THEMES.findIndex(t=>t.id===d.themeId);
-      if(idx>=0){
-        state.theme = THEMES[idx];
-        [...sw.children].forEach((c,i)=>c.classList.toggle("on", i===idx));
-      }
+      if(idx>=0){ state.theme = THEMES[idx]; [...sw.children].forEach((c,i)=>c.classList.toggle("on", i===idx)); }
     }
     if(d.sigMode){
       state.sigMode = d.sigMode;
@@ -562,7 +513,6 @@ function restoreDraft(){
   } catch(e){ return false; }
 }
 
-/* ---------- Recibo: dados e prévia ---------- */
 function receiptData(){
   return {
     numero: $("fNumero").value.trim() || String(nextNum),
@@ -608,8 +558,7 @@ function newReceipt(keep){
   $("fNumero").value=String(nextNum);
   $("fData").value=todayISO();
   if(!keep){ $("fCliente").value=""; $("fServico").value=""; $("fValor").value=""; $("fObs").value=""; }
-  saveDraft();
-  renderPreview();
+  saveDraft(); renderPreview();
 }
 function validate(r){
   if(!biz.nome){ toast("Preencha o nome do seu negócio na aba 🏪"); showTab("biz"); return false; }
@@ -617,12 +566,9 @@ function validate(r){
   if(r.valor<=0){ toast("Informe o valor do recibo"); $("fValor").focus(); return false; }
   return true;
 }
-
-/* ---------- Histórico ---------- */
 function persistHistory(){ savePermanent("recibo_hist", history_); }
 function saveReceipt(){
-  const r=receiptData();
-  if(!validate(r)) return null;
+  const r=receiptData(); if(!validate(r)) return null;
   if(state.editingId){
     const i=history_.findIndex(h=>h.id===state.editingId);
     if(i>=0) history_[i]={...history_[i],...r};
@@ -631,8 +577,7 @@ function saveReceipt(){
     const n=parseInt(r.numero,10);
     if(!isNaN(n) && n>=nextNum){ nextNum=n+1; savePermanent("recibo_next", nextNum); }
   }
-  persistHistory();
-  toast("Recibo Nº "+r.numero+" salvo permanentemente ✓");
+  persistHistory(); toast("Recibo Nº "+r.numero+" salvo permanentemente ✓");
   return r;
 }
 function renderHistory(){
@@ -655,24 +600,18 @@ function renderHistory(){
 $("histSearch").addEventListener("input",renderHistory);
 function duplicateReceipt(id){
   const h=history_.find(x=>x.id===id); if(!h) return;
-  state.editingId=null;
-  $("fNumero").value=String(nextNum);
-  $("fData").value=todayISO();
+  state.editingId=null; $("fNumero").value=String(nextNum); $("fData").value=todayISO();
   $("fCliente").value=h.cliente||""; $("fServico").value=h.servico||"";
   $("fValor").value=String(h.valor||"").replace(".",",");
   $("fPagamento").value=h.pagamento||"Pix"; $("fObs").value=h.obs||"";
-  saveDraft();
-  showTab("novo"); renderPreview();
-  toast("Recibo duplicado com novo número ✓");
+  saveDraft(); showTab("novo"); renderPreview(); toast("Recibo duplicado com novo número ✓");
 }
 function deleteReceipt(id){
   const h=history_.find(x=>x.id===id); if(!h) return;
   if(!confirm("Tem certeza que deseja excluir permanentemente o recibo Nº "+h.numero+" de "+(h.cliente||"cliente")+" ("+fmtBRL(h.valor||0)+")?")) return;
-  history_=history_.filter(x=>x.id!==id);
-  persistHistory(); renderHistory(); toast("Recibo excluído");
+  history_=history_.filter(x=>x.id!==id); persistHistory(); renderHistory(); toast("Recibo excluído");
 }
 
-/* ---------- Imagem do recibo (canvas) ---------- */
 function wrapText(ctx,text,x,y,maxW,lineH){
   const words=String(text).split(/\s+/); let line="", yy=y;
   for(const w of words){
@@ -690,33 +629,27 @@ function roundRect(ctx,x,y,w,h,r){
 }
 function loadImg(src){ return new Promise(res=>{ if(!src) return res(null); const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src=src; }); }
 async function receiptCanvas(){
-  const r=receiptData(), t=state.theme;
-  const W=1080, H=1320, cv=document.createElement("canvas");
-  cv.width=W; cv.height=H;
-  const ctx=cv.getContext("2d");
+  const r=receiptData(), t=state.theme, W=1080, H=1320, cv=document.createElement("canvas");
+  cv.width=W; cv.height=H; const ctx=cv.getContext("2d");
   ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,W,H);
-  const grad=ctx.createLinearGradient(0,0,W,260);
-  grad.addColorStop(0,t.main); grad.addColorStop(1,t.accent);
+  const grad=ctx.createLinearGradient(0,0,W,260); grad.addColorStop(0,t.main); grad.addColorStop(1,t.accent);
   ctx.fillStyle=grad; ctx.fillRect(0,0,W,260);
   const logo=await loadImg(biz.logo);
   ctx.fillStyle="rgba(255,255,255,.18)"; roundRect(ctx,64,64,132,132,28); ctx.fill();
   if(logo){ ctx.save(); roundRect(ctx,64,64,132,132,28); ctx.clip(); ctx.drawImage(logo,64,64,132,132); ctx.restore(); }
   else { ctx.font="72px serif"; ctx.textAlign="center"; ctx.fillText("🧾",130,152); }
-  ctx.textAlign="left"; ctx.fillStyle="#ffffff";
-  ctx.font="900 54px system-ui, Arial"; wrapText(ctx,biz.nome||"Meu Negócio",228,118,790,60);
+  ctx.textAlign="left"; ctx.fillStyle="#ffffff"; ctx.font="900 54px system-ui, Arial";
+  wrapText(ctx,biz.nome||"Meu Negócio",228,118,790,60);
   const sub=[biz.ramo,biz.telefone,biz.cidade,biz.doc].filter(Boolean).join(" • ");
   if(sub){ ctx.font="30px system-ui, Arial"; ctx.globalAlpha=.88; wrapText(ctx,sub,228,178,790,38); ctx.globalAlpha=1; }
-  ctx.fillStyle=t.main; ctx.font="900 40px system-ui, Arial";
-  ctx.fillText("R E C I B O",64,348);
-  ctx.textAlign="right"; ctx.fillStyle="#66738c"; ctx.font="700 32px system-ui, Arial";
-  ctx.fillText("Nº "+r.numero+" • "+fmtData(r.data),W-64,348);
+  ctx.fillStyle=t.main; ctx.font="900 40px system-ui, Arial"; ctx.fillText("R E C I B O",64,348);
+  ctx.textAlign="right"; ctx.fillStyle="#66738c"; ctx.font="700 32px system-ui, Arial"; ctx.fillText("Nº "+r.numero+" • "+fmtData(r.data),W-64,348);
   ctx.textAlign="left"; ctx.fillStyle="#17233b"; ctx.font="38px system-ui, Arial";
   let y=wrapText(ctx,"Recebi de "+(r.cliente||"________________")+(r.servico?", referente a "+r.servico:"")+", pago via "+r.pagamento+".",64,430,W-128,54);
   if(r.obs){ ctx.fillStyle="#66738c"; ctx.font="34px system-ui, Arial"; y=wrapText(ctx,r.obs,64,y+8,W-128,46); }
   y+=26;
   ctx.fillStyle=t.soft; roundRect(ctx,64,y,W-128,190,28); ctx.fill();
-  ctx.fillStyle=t.main; ctx.textAlign="center";
-  ctx.font="800 28px system-ui, Arial"; ctx.fillText("VALOR RECEBIDO",W/2,y+58);
+  ctx.fillStyle=t.main; ctx.textAlign="center"; ctx.font="800 28px system-ui, Arial"; ctx.fillText("VALOR RECEBIDO",W/2,y+58);
   ctx.font="900 84px system-ui, Arial"; ctx.fillText(fmtBRL(r.valor),W/2,y+148);
   ctx.textAlign="left"; ctx.fillStyle="#43516e"; ctx.font="italic 33px Georgia, serif";
   y=wrapText(ctx,"("+valorPorExtenso(r.valor)+")",64,y+252,W-128,44);
@@ -724,12 +657,9 @@ async function receiptCanvas(){
   const signY=Math.max(y+60,H-240);
   if(sigImg) ctx.drawImage(sigImg,W/2-220,signY-130,440,140);
   else if(r.sigMode==="nome" && r.sigNome){
-    ctx.fillStyle=t.main; ctx.textAlign="center";
-    ctx.font="64px 'Segoe Script','Brush Script MT',cursive";
-    ctx.fillText(r.sigNome,W/2,signY-24);
+    ctx.fillStyle=t.main; ctx.textAlign="center"; ctx.font="64px 'Segoe Script','Brush Script MT',cursive"; ctx.fillText(r.sigNome,W/2,signY-24);
   }
-  ctx.strokeStyle="#9fb0cc"; ctx.lineWidth=3;
-  ctx.beginPath(); ctx.moveTo(W/2-300,signY+16); ctx.lineTo(W/2+300,signY+16); ctx.stroke();
+  ctx.strokeStyle="#9fb0cc"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(W/2-300,signY+16); ctx.lineTo(W/2+300,signY+16); ctx.stroke();
   ctx.fillStyle="#43516e"; ctx.textAlign="center"; ctx.font="800 32px system-ui, Arial";
   ctx.fillText(r.sigMode==="nome"&&r.sigNome?r.sigNome:(biz.nome||"Assinatura"),W/2,signY+66);
   return cv;
@@ -739,17 +669,13 @@ async function downloadImage(){
   const cv=await receiptCanvas();
   const a=document.createElement("a");
   a.download="recibo-"+r.numero+"-"+(r.cliente||"cliente").replace(/\s+/g,"-").toLowerCase()+".png";
-  a.href=cv.toDataURL("image/png"); a.click();
-  toast("Imagem do recibo baixada ✓");
+  a.href=cv.toDataURL("image/png"); a.click(); toast("Imagem do recibo baixada ✓");
 }
 function receiptText(r){
-  return "🧾 *RECIBO Nº "+r.numero+"*\n"+
-    (biz.nome?"*"+biz.nome+"*\n":"")+
-    "Cliente: "+r.cliente+"\n"+
-    (r.servico?"Serviço: "+r.servico+"\n":"")+
+  return "🧾 *RECIBO Nº "+r.numero+"*\n"+(biz.nome?"*"+biz.nome+"*\n":"")+
+    "Cliente: "+r.cliente+"\n"+(r.servico?"Serviço: "+r.servico+"\n":"")+
     "Valor: *"+fmtBRL(r.valor)+"* ("+valorPorExtenso(r.valor)+")\n"+
-    "Pagamento: "+r.pagamento+" • "+fmtData(r.data)+"\n"+
-    (r.obs?r.obs+"\n":"")+
+    "Pagamento: "+r.pagamento+" • "+fmtData(r.data)+"\n"+(r.obs?r.obs+"\n":"")+
     "Obrigado pela preferência! 💙";
 }
 async function shareWhats(){
@@ -760,29 +686,43 @@ async function shareWhats(){
     const blob=await new Promise(res=>cv.toBlob(res,"image/png"));
     const file=new File([blob],"recibo-"+r.numero+".png",{type:"image/png"});
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],text:text,title:"Recibo Nº "+r.numero});
-      toast("Recibo compartilhado ✓");
-      return;
+      await navigator.share({files:[file],text,title:"Recibo Nº "+r.numero});
+      toast("Recibo compartilhado ✓"); return;
     }
   }catch(e){ if(e && e.name==="AbortError") return; }
   window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
   toast("Abrindo o WhatsApp com o texto do recibo");
 }
 
-/* ---------- PWA ---------- */
 let deferredPrompt=null;
-window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferredPrompt=e; });
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  const btn = $("btnInstall");
+  if(btn) btn.textContent = "📲 Instalar aplicativo agora";
+});
+window.addEventListener("appinstalled",()=>{
+  deferredPrompt=null;
+  toast("App instalado na tela inicial ✓");
+});
 async function installApp(){
-  if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; }
-  else alert("Android: menu ⋮ do navegador → Instalar aplicativo.\niPhone: Compartilhar → Adicionar à Tela de Início.");
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    deferredPrompt=null;
+    if(choice.outcome === "accepted") toast("Instalação iniciada ✓");
+  } else {
+    alert("Android: menu ⋮ do navegador → Instalar aplicativo.\niPhone: Compartilhar → Adicionar à Tela de Início.");
+  }
 }
-if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{});
+  });
+}
 
-/* ---------- Início ---------- */
 fillBiz();
-if(!restoreDraft()){
-  newReceipt(true);
-}
+if(!restoreDraft()) newReceipt(true);
 renderPreview();
 restoreFromBackupIfNeeded();
 </script>
